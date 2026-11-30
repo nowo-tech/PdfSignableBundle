@@ -1,24 +1,13 @@
 <?php
 
-declare(strict_types=1);
-use Nowo\FormKitBundle\NowoFormKitBundle;
-use Nowo\HotReloadBundle\NowoHotReloadBundle;
-use Nowo\PdfSignableBundle\NowoPdfSignableBundle;
-use Nowo\TwigInspectorBundle\NowoTwigInspectorBundle;
-use Symfony\Bundle\DebugBundle\DebugBundle;
-use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
-use Symfony\Bundle\TwigBundle\TwigBundle;
-use Symfony\Bundle\WebProfilerBundle\WebProfilerBundle;
-use Twig\Extra\TwigExtraBundle\TwigExtraBundle;
-
 return [
-    FrameworkBundle::class         => ['all' => true],
-    TwigBundle::class              => ['all' => true],
-    DebugBundle::class             => ['dev' => true, 'test' => true],
-    WebProfilerBundle::class       => ['dev' => true, 'test' => true],
-    NowoFormKitBundle::class       => ['all' => true],
-    NowoPdfSignableBundle::class   => ['all' => true],
-    NowoHotReloadBundle::class     => ['dev' => true, 'test' => true],
-    NowoTwigInspectorBundle::class => ['dev' => true, 'test' => true],
-    TwigExtraBundle::class         => ['all' => true],
+    Symfony\Bundle\FrameworkBundle\FrameworkBundle::class => ['all' => true],
+    Symfony\Bundle\TwigBundle\TwigBundle::class => ['all' => true],
+    Symfony\Bundle\DebugBundle\DebugBundle::class => ['dev' => true, 'test' => true],
+    Symfony\Bundle\WebProfilerBundle\WebProfilerBundle::class => ['dev' => true, 'test' => true],
+    Nowo\FormKitBundle\NowoFormKitBundle::class => ['all' => true],
+    Nowo\PdfSignableBundle\NowoPdfSignableBundle::class => ['all' => true],
+    Nowo\HotReloadBundle\NowoHotReloadBundle::class => ['dev' => true, 'test' => true],
+    Nowo\TwigInspectorBundle\NowoTwigInspectorBundle::class => ['dev' => true, 'test' => true],
+    Twig\Extra\TwigExtraBundle\TwigExtraBundle::class => ['all' => true],
 ];
