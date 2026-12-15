@@ -75,6 +75,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `SignatureController` and `AcroFormOverridesController` now type the event dispatcher against `Symfony\Contracts\EventDispatcher\EventDispatcherInterface`; the `Symfony\Component\EventDispatcher\EventDispatcherInterface` autowiring alias is deprecated in Symfony 8.2. `symfony/event-dispatcher-contracts` was already a direct requirement.
+
 ## [3.13.2] - 2026-12-13
 
 ### Changed
