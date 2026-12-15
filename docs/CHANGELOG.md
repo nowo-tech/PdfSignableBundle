@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[3.13.3] - 2026-12-15](#3133---2026-12-15)
 - [[3.13.2] - 2026-12-13](#3132---2026-12-13)
 - [[3.13.1] - 2026-11-26](#3131---2026-11-26)
 - [[3.13.0] - 2026-11-23](#3130---2026-11-23)
@@ -74,6 +75,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [[1.0.0] - 2026-02-09](#100---2026-02-09)
 
 ## [Unreleased]
+
+## [3.13.3] - 2026-12-15
 
 ### Fixed
 
@@ -1140,7 +1143,8 @@ First stable release.
 
 ---
 
-[Unreleased]: https://github.com/nowo-tech/PdfSignableBundle/compare/v3.13.2...HEAD
+[Unreleased]: https://github.com/nowo-tech/PdfSignableBundle/compare/v3.13.3...HEAD
+[3.13.3]: https://github.com/nowo-tech/PdfSignableBundle/releases/tag/v3.13.3
 [3.13.2]: https://github.com/nowo-tech/PdfSignableBundle/releases/tag/v3.13.2
 [3.13.1]: https://github.com/nowo-tech/PdfSignableBundle/releases/tag/v3.13.1
 [3.13.0]: https://github.com/nowo-tech/PdfSignableBundle/releases/tag/v3.13.0
