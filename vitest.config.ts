@@ -16,6 +16,8 @@ export default defineConfig({
         'src/Resources/assets/signable-editor.ts',
         'src/Resources/assets/acroform-editor.ts',
       ],
+      // REQ-TEST-003 rule 3: TS gate >= 90%.
+      thresholds: { statements: 90, branches: 90, functions: 90, lines: 90 },
     },
   },
 });
