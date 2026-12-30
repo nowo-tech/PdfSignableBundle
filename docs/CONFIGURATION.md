@@ -8,6 +8,7 @@
   - [Proxy URL allowlist](#proxy-url-allowlist)
 - [FormKit profile](#formkit-profile)
 - [Complete configuration reference](#complete-configuration-reference)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 - [Bundle config files (maintainers)](#bundle-config-files-maintainers)
 
 Create or edit `config/packages/nowo_pdf_signable.yaml`. For a **full example with every option explained**, see [Complete configuration reference](#complete-configuration-reference) below.
@@ -317,6 +318,44 @@ $builder->add('signatureCoordinates', SignatureCoordinatesType::class, [
 See [USAGE](USAGE.md) for the full option tables and [SIGNING_ADVANCED](SIGNING_ADVANCED.md) for audit, TSA and PKI integration. To override the form theme or other bundle templates, see [USAGE — Overriding bundle templates](USAGE.md#overriding-bundle-templates).
 
 ---
+
+## Runtime settings (REQ-RUNTIME-004)
+
+**No setting of this bundle can be changed at runtime from the database.** Every setting is env-only: it is read from the
+Symfony configuration (YAML, with `%env()%` where you need it). Most of them say which server is contacted, which
+program is run and how much work a request may cause.
+
+The bundle owns no secret: it does not call the timestamp or signing service. Keep their credentials in your own service.
+
+The rows "default of a form option" are starting values. A form that needs another value at runtime passes the option of
+the same name when it is built.
+
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `proxy_enabled` | bool | `true` | no | yes | **security control**: `false` closes the proxy |
+| `proxy_url_allowlist`, `proxy_url_allowlist_required` | list of hosts, URL prefixes or regex / bool | `[]` / `true` | no | yes | **security control**: which servers are contacted; checked when the container is built |
+| `proxy_max_pdf_size` | int (≥ 1, bytes) | `20971520` | no | yes | size limit |
+| `http_timeout`, `process_timeout`, `process_script_timeout`, `dependency_check_timeout` | float (≥ 0.1, s) | `30` / `60` / `120` / `5` | no | yes | time limits of requests and programs |
+| `example_pdf_url` | string | a sample PDF URL | no | yes | an address that is loaded in the viewer when the form has no `pdf_url` |
+| `debug` | bool | `false` | no | yes | diagnostics for developers: browser log and dependency check |
+| `security.access_roles`, `.access_checker` | list of roles / string\|null | `[ROLE_USER]` / `null` | no | yes | **security control**: who may use the endpoints; the checker is a service id |
+| `security.allow_unauthenticated` | bool | `false` | no | yes | **security control**: for local demos only |
+| `signature.default_profile` | string | `default` | no | yes | checked against `signature.profiles` when the container is built |
+| `signature.profiles` | map name → form options | `{}` | no | yes | form options, which can hold URLs |
+| `signature.default_box_width`, `.default_box_height`, `.lock_box_width`, `.lock_box_height`, `.min_box_width`, `.min_box_height` | float\|null ×2 / bool ×2 / float\|null ×2 | `null` ×2 / `false` ×2 / `null` ×2 | no | yes | default of a form option |
+| `audit.fill_from_request` | bool | `true` | no | yes | **security control**: adds the IP, the browser and the time to the evidence of a signature |
+| `tsa_url`, `signing_service_id` | string\|null | `null` | no | yes | not used by the bundle, only published as container parameters |
+| `acroform.enabled`, `.allow_pdf_modify` | bool | `false` | no | yes | **security control**: opens the AcroForm endpoints and the one that changes a PDF |
+| `acroform.overrides_storage`, `.editor_service_id` | `session` or service id / string\|null | `session` / `null` | no | yes | compile-time wiring: service ids |
+| `acroform.document_key_mode` | string | `request` | no | yes | deprecated, no effect |
+| `acroform.max_pdf_size`, `.max_patches` | int (bytes) / int | `20971520` / `500` | no | yes | size limits |
+| `acroform.fields_extractor_script`, `.apply_script`, `.process_script` | string\|null | `null` | no | yes | **security control**: path of a program that the server runs |
+| `acroform.fields_extractor_command`, `.apply_script_command`, `.process_script_command` | string | `python3` | no | yes | **security control**: program that the server runs |
+| `acroform.default_profile` | string | `default` | no | yes | checked against `acroform.profiles` when the container is built |
+| `acroform.profiles` | map name → form options | `{}` | no | yes | form options, which can hold URLs |
+| `acroform.min_field_width`, `.min_field_height`, `.show_field_rect`, `.font_sizes`, `.font_families` | float ×2 (PDF points) / bool / list of int / list of string | `12` / `12` / `true` / `[]` / `[]` | no | yes | default of a form option |
+| `acroform.field_name_mode`, `.field_name_choices`, `.field_name_other_text` | `input` or `choice` / list or map / string | `input` / `[]` / `''` | no | yes | default of a form option |
+| `acroform.label_mode`, `.label_choices`, `.label_other_text` | string / list / string | `input` / `[]` / `''` | no | yes | old names of the three `field_name_*` keys |
 
 ## Bundle config files (maintainers)
 
