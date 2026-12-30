@@ -78,7 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **`security.allow_unauthenticated: true` is refused in the `prod` environment** (it was documented as a local demo
+- **`security.allow_unauthenticated: true` is refused unless `kernel.debug` is true** (it was documented as a local demo
   option). A public signing page uses `security.access_roles: [PUBLIC_ACCESS]` or `security.access_checker`. See
   [UPGRADING](UPGRADING.md#unreleased).
 

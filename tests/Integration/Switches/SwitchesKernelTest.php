@@ -73,6 +73,13 @@ final class SwitchesKernelTest extends TestCase
         $this->build($file, $environment, false);
     }
 
+    public function testALiteralTrueNeedsDebug(): void
+    {
+        $this->expectException(InvalidConfigurationException::class);
+        $this->expectExceptionMessage('refused unless kernel.debug is true');
+        $this->build('literal_overrides_variable', 'demo', false);
+    }
+
     /**
      * The code of the dumped container.
      */

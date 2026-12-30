@@ -94,8 +94,8 @@ Version **2.0.0** is a **breaking** release for configuration: the YAML structur
 
 ## Unreleased
 
-Nothing to do when `nowo_pdf_signable.security.allow_unauthenticated` is unset, a literal `true` or `false`, or a
-`%parameter%` that holds one.
+Nothing to do when `nowo_pdf_signable.security.allow_unauthenticated` is unset or a literal `false`, or a `%parameter%`
+that holds `false`.
 
 If it is an environment variable (`%env(bool:NAME)%`), directly or through a parameter, the build now stops with
 `"nowo_pdf_signable.security.allow_unauthenticated" must be a literal true or false`.
@@ -109,15 +109,16 @@ If it is an environment variable (`%env(bool:NAME)%`), directly or through a par
 when@dev:
     nowo_pdf_signable:
         security:
-            allow_unauthenticated: true # local demos only
+            allow_unauthenticated: true # local demos only, with kernel.debug on
 ```
 
 Everywhere else access follows `security.access_roles` (default `[ROLE_USER]`, which needs SecurityBundle) or your
 `security.access_checker`. If visitors without an account must keep using the pages, set
 `security.access_roles: [PUBLIC_ACCESS]`. Clear and warm up the cache of each environment before you deploy.
 
-**`allow_unauthenticated: true` in `prod`:** the build stops with `nowo_pdf_signable.security.allow_unauthenticated: true
-is for local demos and is refused in the prod environment`. To keep the pages open to visitors without an account:
+**A literal `allow_unauthenticated: true` with `kernel.debug` off** (`prod`, `staging`, or tests with `APP_DEBUG=0`): the
+build stops with `nowo_pdf_signable.security.allow_unauthenticated: true is for local demos and is refused unless
+kernel.debug is true`. To keep the pages open to visitors without an account:
 
 ```yaml
 nowo_pdf_signable:
@@ -126,7 +127,7 @@ nowo_pdf_signable:
 ```
 
 Without SecurityBundle, set `security.access_checker` to your own `PdfSignableAccessCheckerInterface` service. Nothing
-changes when `access_checker` is already set, or in environments other than `prod`.
+changes when `access_checker` is already set, or when `kernel.debug` is on.
 
 ## To 3.13.3
 
