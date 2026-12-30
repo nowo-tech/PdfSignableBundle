@@ -18,7 +18,7 @@ This bundle is **FrankenPHP worker mode friendly**.
 - [Features](#features)
 - [Installation](#installation)
 - [Configuration](#configuration)
-- [Usage](#usage)
+- [Quick Start](#quick-start)
 - [Documentation](#documentation)
 - [Tests and coverage](#tests-and-coverage)
 - [License](#license)

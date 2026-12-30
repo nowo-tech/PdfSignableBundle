@@ -871,7 +871,7 @@ For upgrade steps from 2.0.0, see [UPGRADING](UPGRADING.md).
 ### Documentation
 
 - **Unified AcroForm docs:** Single [ACROFORM](ACROFORM.md) guide; [ACROFORM_FLOWS](ACROFORM_FLOWS.md) for flow diagrams; [ACROFORM_BACKEND_EXTENSION](ACROFORM_BACKEND_EXTENSION.md) for backend. Removed redundant ACROFORM_EDITOR.md and ACROFORM_EDITOR_UX.md.
-- **Documentation in English:** [README](README.md), [ACROFORM](ACROFORM.md), [ACROFORM_FLOWS](ACROFORM_FLOWS.md), and [EVENTS](EVENTS.md) frontend section translated to English; [ROADMAP](ROADMAP.md) updated with AcroForm section and doc links.
+- **Documentation in English:** [README](../README.md), [ACROFORM](ACROFORM.md), [ACROFORM_FLOWS](ACROFORM_FLOWS.md), and [EVENTS](EVENTS.md) frontend section translated to English; [ROADMAP](ROADMAP.md) updated with AcroForm section and doc links.
 - **Code comments in English:** Spanish comments in `src/Resources/assets/acroform-editor.ts`, `src/Resources/assets/pdf-signable.scss`, and `scripts/PoC/run_poc.py` translated to English.
 
 For upgrade steps from 1.5.x, see [UPGRADING](UPGRADING.md).
@@ -882,7 +882,7 @@ For upgrade steps from 1.5.x, see [UPGRADING](UPGRADING.md).
 
 ### Added
 
-- **Show AcroForm option** (`show_acroform`): Form option (default `true`) to draw an outline overlay over **AcroForm/PDF form fields** so they are visible in the viewer. Uses PDF.js `getAnnotations()`; outlines are non-interactive (clicks still add signature boxes). Set `show_acroform: false` to hide them. See [USAGE](docs/USAGE.md) and [STYLES](docs/STYLES.md) (`.pdf-annotation-layer`, `.acroform-field-outline`).
+- **Show AcroForm option** (`show_acroform`): Form option (default `true`) to draw an outline overlay over **AcroForm/PDF form fields** so they are visible in the viewer. Uses PDF.js `getAnnotations()`; outlines are non-interactive (clicks still add signature boxes). Set `show_acroform: false` to hide them. See [USAGE](USAGE.md) and [STYLES](STYLES.md) (`.pdf-annotation-layer`, `.acroform-field-outline`).
 - **Demo**: Recipe and demo named configs (`default`, `fixed_url`) and demo base options include `show_acroform: true` by default.
 
 ### Changed
@@ -893,7 +893,7 @@ For upgrade steps from 1.5.x, see [UPGRADING](UPGRADING.md).
 
 - CHANGELOG, UPGRADING, RELEASE checklist updated for 1.5.4.
 
-For upgrade steps from 1.5.3, see [UPGRADING](docs/UPGRADING.md).
+For upgrade steps from 1.5.3, see [UPGRADING](UPGRADING.md).
 
 ---
 
@@ -911,7 +911,7 @@ For upgrade steps from 1.5.3, see [UPGRADING](docs/UPGRADING.md).
 
 - CHANGELOG, UPGRADING, and RELEASE checklist updated for 1.5.3.
 
-For upgrade steps from 1.5.2, see [UPGRADING](docs/UPGRADING.md).
+For upgrade steps from 1.5.2, see [UPGRADING](UPGRADING.md).
 
 ---
 
@@ -919,25 +919,25 @@ For upgrade steps from 1.5.2, see [UPGRADING](docs/UPGRADING.md).
 
 ### Added
 
-- **Workflow documentation**: [WORKFLOW.md](docs/WORKFLOW.md) with Mermaid diagrams for architecture, page load and init, load PDF, add signature box, drag/resize overlay, coordinate sync, and form submit. Linked from [USAGE](docs/USAGE.md) and [README](README.md).
-- **Data attributes for overrides**: The viewer script finds elements by `data-pdf-signable` attributes (e.g. `data-pdf-signable="widget"`, `"page"`, `"x"`) instead of CSS classes, so you can change or remove classes in overridden templates for styling without breaking the JS. Form types and theme add these attributes; [USAGE](docs/USAGE.md) documents the full table and override notes.
+- **Workflow documentation**: [WORKFLOW.md](WORKFLOW.md) with Mermaid diagrams for architecture, page load and init, load PDF, add signature box, drag/resize overlay, coordinate sync, and form submit. Linked from [USAGE](USAGE.md) and [README](../README.md).
+- **Data attributes for overrides**: The viewer script finds elements by `data-pdf-signable` attributes (e.g. `data-pdf-signable="widget"`, `"page"`, `"x"`) instead of CSS classes, so you can change or remove classes in overridden templates for styling without breaking the JS. Form types and theme add these attributes; [USAGE](USAGE.md) documents the full table and override notes.
 - **Recipe**: `.symfony/recipe` config file is a complete example with all options commented and explained in English.
 
 ### Changed
 
-- **Override form theme**: [USAGE](docs/USAGE.md) now explains that if the overridden form theme is not applied (form fields still from bundle), add the theme explicitly in `config/packages/twig.yaml` under `form_themes` so Twig uses your overridden template.
+- **Override form theme**: [USAGE](USAGE.md) now explains that if the overridden form theme is not applied (form fields still from bundle), add the theme explicitly in `config/packages/twig.yaml` under `form_themes` so Twig uses your overridden template.
 
 ### Fixed
 
 - **Widget init**: Script finds the widget by `[data-pdf-signable="widget"]` with fallback to `.nowo-pdf-signable-widget`, so overridden themes that do not add the attribute still work.
 - **Page field on add box**: When the page field is an input and the template override omits the expected class, the script now finds it by `[data-pdf-signable="page"]` or by input/select whose `name` ends with `[page]`, so the page number is set correctly when clicking on the PDF.
-- **Mermaid diagrams**: [WORKFLOW.md](docs/WORKFLOW.md) sequence diagram labels simplified (no commas or special characters in arrow text) so Mermaid parsers accept them.
+- **Mermaid diagrams**: [WORKFLOW.md](WORKFLOW.md) sequence diagram labels simplified (no commas or special characters in arrow text) so Mermaid parsers accept them.
 
 ### Developer
 
 - CHANGELOG, UPGRADING, and RELEASE checklist updated for 1.5.2.
 
-For upgrade steps from 1.5.1, see [UPGRADING](docs/UPGRADING.md).
+For upgrade steps from 1.5.1, see [UPGRADING](UPGRADING.md).
 
 ---
 
