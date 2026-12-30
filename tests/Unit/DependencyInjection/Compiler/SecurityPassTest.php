@@ -39,6 +39,25 @@ final class SecurityPassTest extends TestCase
         self::assertSame(AllowAllPdfSignableAccessChecker::class, (string) $container->getAlias(PdfSignableAccessCheckerInterface::class));
     }
 
+    public function testAllowUnauthenticatedIsRefusedInProd(): void
+    {
+        $container = $this->container(allow: true);
+        $container->setParameter('kernel.environment', 'prod');
+
+        $this->expectException(InvalidConfigurationException::class);
+        $this->expectExceptionMessage('refused in the prod environment');
+        (new SecurityPass())->process($container);
+    }
+
+    public function testAllowUnauthenticatedHasNoEffectInProdWithAHostChecker(): void
+    {
+        $container = $this->container(checker: 'app.signable_checker', allow: true);
+        $container->setParameter('kernel.environment', 'prod');
+        (new SecurityPass())->process($container);
+
+        self::assertSame('app.signable_checker', (string) $container->getAlias(PdfSignableAccessCheckerInterface::class));
+    }
+
     public function testRoleCheckerNeedsSecurityBundle(): void
     {
         $this->expectException(InvalidConfigurationException::class);

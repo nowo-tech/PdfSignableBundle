@@ -111,6 +111,18 @@ Everywhere else access follows `security.access_roles` (default `[ROLE_USER]`, w
 `security.access_checker`. If visitors without an account must keep using the pages, set
 `security.access_roles: [PUBLIC_ACCESS]`. Clear and warm up the cache of each environment before you deploy.
 
+**`allow_unauthenticated: true` in `prod`:** the build stops with `nowo_pdf_signable.security.allow_unauthenticated: true
+is for local demos and is refused in the prod environment`. To keep the pages open to visitors without an account:
+
+```yaml
+nowo_pdf_signable:
+    security:
+        access_roles: [PUBLIC_ACCESS] # needs symfony/security-bundle
+```
+
+Without SecurityBundle, set `security.access_checker` to your own `PdfSignableAccessCheckerInterface` service. Nothing
+changes when `access_checker` is already set, or in environments other than `prod`.
+
 ## To 3.13.3
 
 From **3.13.2**:
