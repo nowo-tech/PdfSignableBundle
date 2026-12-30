@@ -195,7 +195,7 @@ As an admin integrator with AcroForm enabled, I edit existing PDF form fields in
 
 ## Success Criteria
 
-- **SC-001**: 100% of production files in `src/` appear in [`code-inventory.md`](code-inventory.md) with requirement IDs (**125/125** mapped; 26 co-located Vitest `*.test.ts` and `Resources/assets/README.md` excluded).
+- **SC-001**: 100% of production files in `src/` appear in [`code-inventory.md`](code-inventory.md) with requirement IDs (**125/125** mapped; 27 co-located Vitest `*.test.ts` and `Resources/assets/README.md` excluded).
 - **SC-002**: Configuration keys in `docs/CONFIGURATION.md` match `Configuration.php`.
 - **SC-003**: PHPUnit, PHPStan, and Vitest pass in CI (`composer qa`).
 - **SC-004**: Proxy rejects disallowed URLs; allowlist regex entries validated at compile time.
