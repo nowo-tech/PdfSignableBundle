@@ -129,7 +129,7 @@ nowo_pdf_signable:
 |--------|------|---------|-------------|
 | `security.access_roles` | string[] | `[ROLE_USER]` | Any one of these roles grants access. An empty list denies everybody. For a public signing page use `[PUBLIC_ACCESS]`. |
 | `security.access_checker` | string\|null | `null` | Service id implementing `PdfSignableAccessCheckerInterface`; it replaces the role check. |
-| `security.allow_unauthenticated` | bool | `false` | `true` lets everybody in: local demos only, refused in the `prod` environment. Configuration file only, literal `true` or `false`: it chooses the access checker while the container is built, so `%env(bool:NAME)%` is refused. Use `when@dev` or `config/packages/dev/` to set it per environment. |
+| `security.allow_unauthenticated` | bool | `false` | `true` lets everybody in: local demos only, refused in the `prod` environment. Configuration file only, literal `true` or `false`, or a `%parameter%` that holds one: it chooses the access checker while the container is built, so `%env(bool:NAME)%` is refused, also when `access_checker` is set and the option has no effect. Use `when@dev` or `config/packages/dev/` to set it per environment. |
 
 The other switches of the bundle accept `%env(bool:NAME)%` and read it at run time, except
 `proxy_url_allowlist_required`, which is a build check: an environment variable there counts as `true`.

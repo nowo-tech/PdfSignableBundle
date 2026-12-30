@@ -147,7 +147,7 @@ final class PdfSignableExtension extends Extension implements PrependExtensionIn
     {
         foreach ($switches as $path => $value) {
             if (!is_bool($value)) {
-                throw new InvalidConfigurationException(sprintf('"%s.%s" must be a literal true or false: it is read while the container is built, so an environment variable such as "%%env(bool:NAME)%%" cannot change it. To set it per environment, use when@<env> or config/packages/<env>/.', Configuration::ALIAS, $path));
+                throw new InvalidConfigurationException(sprintf('"%s.%s" must be a literal true or false (or a %%parameter%% that holds one): it is read while the container is built, so an environment variable such as "%%env(bool:NAME)%%" cannot change it. To set it per environment, use when@<env> or config/packages/<env>/.', Configuration::ALIAS, $path));
             }
         }
     }

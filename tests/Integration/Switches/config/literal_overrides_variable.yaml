@@ -1,0 +1,18 @@
+nowo_pdf_signable:
+    proxy_enabled: false
+    example_pdf_url: ''
+    acroform:
+        enabled: true
+        allow_pdf_modify: '%env(bool:NOWO_TEST_SWITCH)%'
+    security:
+        allow_unauthenticated: '%env(bool:NOWO_TEST_SWITCH)%'
+
+when@demo:
+    nowo_pdf_signable:
+        security:
+            allow_unauthenticated: true
+
+when@closed:
+    nowo_pdf_signable:
+        security:
+            allow_unauthenticated: false
