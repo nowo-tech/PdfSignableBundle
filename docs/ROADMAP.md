@@ -181,7 +181,7 @@ Key idea: **Multiple views (thumbnails)** — thumbnail panel for pages to jump 
 ## Documentation
 
 - **Unified AcroForm docs** *(implemented)*  
-  [ACROFORM](ACROFORM.md) (unified guide), [ACROFORM_FLOWS](ACROFORM_FLOWS.md) (diagrams and sequences), [ACROFORM_BACKEND_EXTENSION](ACROFORM_BACKEND_EXTENSION.md) (backend). Index in [docs/README](README.md).
+  [ACROFORM](ACROFORM.md) (unified guide), [ACROFORM_FLOWS](ACROFORM_FLOWS.md) (diagrams and sequences), [ACROFORM_BACKEND_EXTENSION](ACROFORM_BACKEND_EXTENSION.md) (backend). Index in [docs/README](../README.md).
 
 - **Quick start video or GIF**  
   Show the full flow in the README in 1–2 minutes.
