@@ -181,4 +181,4 @@ This file proves that **every production source artifact** under `src/` is refer
 
 Vitest co-located tests (`*.test.ts`, 27 files) and `Resources/assets/README.md` are documented as out-of-scope test/maintainer artifacts in [`spec.md`](spec.md).
 
-Audit: `git ls-files src | grep -v '\.test\.ts$' | grep -v 'Resources/assets/README.md$' | wc -l` → **125** (152 tracked files − 26 tests − 1 maintainer README).
+Audit: `git ls-files src | grep -v '\.test\.ts$' | grep -v 'Resources/assets/README.md$' | wc -l` → **125** (153 tracked files − 27 tests − 1 maintainer README).
