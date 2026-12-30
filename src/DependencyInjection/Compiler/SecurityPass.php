@@ -34,7 +34,7 @@ final class SecurityPass implements CompilerPassInterface
             return;
         }
 
-        if ((bool) $container->getParameter('nowo_pdf_signable.security.allow_unauthenticated')) {
+        if ($container->getParameter('nowo_pdf_signable.security.allow_unauthenticated') === true) {
             $container->register(AllowAllPdfSignableAccessChecker::class, AllowAllPdfSignableAccessChecker::class);
             $container->setAlias(PdfSignableAccessCheckerInterface::class, AllowAllPdfSignableAccessChecker::class);
 

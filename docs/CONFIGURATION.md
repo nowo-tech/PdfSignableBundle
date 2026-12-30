@@ -5,6 +5,7 @@
 - [Options](#options)
   - [Signature](#signature)
   - [AcroForm](#acroform)
+  - [Access](#access)
   - [Proxy URL allowlist](#proxy-url-allowlist)
 - [FormKit profile](#formkit-profile)
 - [Complete configuration reference](#complete-configuration-reference)
@@ -119,6 +120,19 @@ nowo_pdf_signable:
 - **Process:** Set `process_script` to a Python script path to expose POST `/pdf-signable/acroform/process`; the bundle runs the script and dispatches `AcroFormModifiedPdfProcessedEvent` so your app can save or use the result. Use `process_script_command` if the executable is not `python3` or not in PATH.
 - **Minimum field size:** When using the AcroForm editor (move/resize overlay on the PDF), `min_field_width` and `min_field_height` (in PDF points, default 12) enforce a minimum size when resizing fields.
 - **Edit-field modal options:** `field_name_mode`, `field_name_choices`, and `field_name_other_text` control how the field name is edited (free text or select with predefined options). **`field_name_choices`** can be: a **list** of strings (`['Name', 'Date']` or `['nombre|Nombre']` for value|label), a list of objects `[{ value: 'nombre', label: 'Nombre' }]`, or an **associative array** (map) `{ Nombre: nombre, Apellidos: apellidos }` where the key is the label shown in the dropdown and the value is the PDF field name (/T) submitted. `document_key_field` (default `true`): when `false`, the document key input row is hidden in the AcroForm editor panel (the key is still used from config/request). `show_field_rect` (default `true`) hides the coordinates (rect) input when `false`. `font_sizes` and `font_families` control the font size and font family controls (empty = default behaviour; non-empty = select with those values). The legacy keys `label_mode`, `label_choices` and `label_other_text` are still accepted: when set and the matching `field_name_*` key is not, their value is used for `field_name_*`. These are passed to the template and exposed as `data-field-name-mode`, `data-field-name-choices`, etc. on `#acroform-editor-root`. See [ACROFORM](ACROFORM.md).
+
+### Access
+
+`security.*` guards the signature form page, the AcroForm endpoints and the PDF proxy.
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `security.access_roles` | string[] | `[ROLE_USER]` | Any one of these roles grants access. An empty list denies everybody. For a public signing page use `[PUBLIC_ACCESS]`. |
+| `security.access_checker` | string\|null | `null` | Service id implementing `PdfSignableAccessCheckerInterface`; it replaces the role check. |
+| `security.allow_unauthenticated` | bool | `false` | `true` lets everybody in: local demos only. Configuration file only, literal `true` or `false`: it chooses the access checker while the container is built, so `%env(bool:NAME)%` is refused. Use `when@dev` or `config/packages/dev/` to set it per environment. |
+
+The other switches of the bundle accept `%env(bool:NAME)%` and read it at run time, except
+`proxy_url_allowlist_required`, which is a build check: an environment variable there counts as `true`.
 
 ### Proxy URL allowlist
 
