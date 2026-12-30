@@ -322,7 +322,7 @@ See [USAGE](USAGE.md) for the full option tables and [SIGNING_ADVANCED](SIGNING_
 ## Runtime settings (REQ-RUNTIME-004)
 
 **No setting of this bundle can be changed at runtime from the database.** Every setting is env-only: it is read from the
-Symfony configuration (YAML, with `%env()%` where you need it). Most of them say which server is contacted, which
+Symfony configuration (YAML). Most of them say which server is contacted, which
 program is run and how much work a request may cause.
 
 The bundle owns no secret: it does not call the timestamp or signing service. Keep their credentials in your own service.
