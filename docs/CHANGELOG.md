@@ -80,7 +80,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **`security.allow_unauthenticated` takes a literal value.** It chooses the access checker while the container is
   built, so the value of an environment variable (`%env(bool:NAME)%`) was not taken into account. The build now stops
-  with a message that names the option. See [UPGRADING](UPGRADING.md#unreleased).
+  with a message that names the option. A literal, or a `%parameter%` that holds a literal, works as before. See
+  [UPGRADING](UPGRADING.md#unreleased).
 
 ### Documentation
 

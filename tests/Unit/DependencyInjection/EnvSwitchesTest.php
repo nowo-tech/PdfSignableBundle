@@ -31,10 +31,27 @@ final class EnvSwitchesTest extends TestCase
         self::fail('Built with ' . $container->getAlias(PdfSignableAccessCheckerInterface::class));
     }
 
+    public function testAParameterThatHoldsAVariableIsRefused(): void
+    {
+        $this->expectException(InvalidConfigurationException::class);
+        $this->expectExceptionMessage('"nowo_pdf_signable.security.allow_unauthenticated" must be a literal true or false (or a %parameter% that holds one)');
+        $this->compile(['security' => ['allow_unauthenticated' => '%app.variable%']]);
+    }
+
+    public function testAVariableNextToAHostCheckerIsRefusedAndTheKeyCanGo(): void
+    {
+        $container = $this->compile(['security' => ['access_checker' => 'app.checker']]);
+        self::assertSame('app.checker', (string) $container->getAlias(PdfSignableAccessCheckerInterface::class));
+
+        $this->expectException(InvalidConfigurationException::class);
+        $this->expectExceptionMessage('"nowo_pdf_signable.security.allow_unauthenticated" must be a literal true or false');
+        $this->compile(['security' => ['access_checker' => 'app.checker', 'allow_unauthenticated' => self::PLACEHOLDER]]);
+    }
+
     public function testLiteralsChooseTheAccessChecker(): void
     {
         foreach ([[true, AllowAllPdfSignableAccessChecker::class], [false, ConfigurablePdfSignableAccessChecker::class]] as [$literal, $checker]) {
-            $container = $this->compile(['security' => ['allow_unauthenticated' => $literal]]);
+            $container = $this->compile(['security' => ['allow_unauthenticated' => $literal]], debug: true);
             self::assertSame($checker, (string) $container->getAlias(PdfSignableAccessCheckerInterface::class));
         }
     }
@@ -70,12 +87,14 @@ final class EnvSwitchesTest extends TestCase
     /**
      * @param array<string, mixed> $config
      */
-    private function compile(array $config): ContainerBuilder
+    private function compile(array $config, bool $debug = false): ContainerBuilder
     {
         $container = new ContainerBuilder();
-        $container->setParameter('kernel.debug', false);
+        $container->setParameter('kernel.debug', $debug);
         $container->setParameter('kernel.environment', 'staging');
         $container->setParameter('app.open', false);
+        $container->setParameter('app.variable', self::PLACEHOLDER);
+        $container->register('app.checker', stdClass::class);
         $container->register('security.authorization_checker', stdClass::class);
         $container->registerExtension(new PdfSignableExtension());
         (new NowoPdfSignableBundle())->build($container);
