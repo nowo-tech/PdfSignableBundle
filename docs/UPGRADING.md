@@ -15,6 +15,7 @@ Version **2.0.0** is a **breaking** release for configuration: the YAML structur
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 3.13.4](#to-3134)
 - [To 3.13.3](#to-3133)
 - [To 3.13.2](#to-3132)
 - [To 3.13.1](#to-3131)
@@ -93,6 +94,14 @@ Version **2.0.0** is a **breaking** release for configuration: the YAML structur
 - [See also](#see-also)
 
 ## Unreleased
+
+## To 3.13.4
+
+From **3.13.3**:
+
+```bash
+composer update nowo-tech/pdf-signable-bundle
+```
 
 Nothing to do when `nowo_pdf_signable.security.allow_unauthenticated` is unset, a literal `true` or `false`, or a
 `%parameter%` that holds one.
