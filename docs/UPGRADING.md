@@ -95,6 +95,21 @@ Version **2.0.0** is a **breaking** release for configuration: the YAML structur
 
 ## Unreleased
 
+Nothing to do when `nowo_pdf_signable.security.allow_unauthenticated` is unset or `false`.
+
+**A literal `allow_unauthenticated: true` with `kernel.debug` off** (`prod`, `staging`, or tests with `APP_DEBUG=0`): the
+build stops with `nowo_pdf_signable.security.allow_unauthenticated: true is for local demos and is refused unless
+kernel.debug is true`. To keep the pages open to visitors without an account:
+
+```yaml
+nowo_pdf_signable:
+    security:
+        access_roles: [PUBLIC_ACCESS] # needs symfony/security-bundle
+```
+
+Without SecurityBundle, set `security.access_checker` to your own `PdfSignableAccessCheckerInterface` service. Nothing
+changes when `access_checker` is already set, or when `kernel.debug` is on.
+
 ## To 3.13.4
 
 From **3.13.3**:

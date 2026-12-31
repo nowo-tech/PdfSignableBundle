@@ -8,6 +8,7 @@ use Nowo\PdfSignableBundle\DependencyInjection\Compiler\SecurityPass;
 use Nowo\PdfSignableBundle\Security\AllowAllPdfSignableAccessChecker;
 use Nowo\PdfSignableBundle\Security\ConfigurablePdfSignableAccessChecker;
 use Nowo\PdfSignableBundle\Security\PdfSignableAccessCheckerInterface;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
@@ -39,6 +40,25 @@ final class SecurityPassTest extends TestCase
         self::assertSame(AllowAllPdfSignableAccessChecker::class, (string) $container->getAlias(PdfSignableAccessCheckerInterface::class));
     }
 
+    #[TestWith([false])]
+    #[TestWith([null])]
+    public function testAllowUnauthenticatedIsRefusedWithoutDebug(?bool $debug): void
+    {
+        $container = $this->container(allow: true, debug: $debug);
+
+        $this->expectException(InvalidConfigurationException::class);
+        $this->expectExceptionMessage('refused unless kernel.debug is true');
+        (new SecurityPass())->process($container);
+    }
+
+    public function testAllowUnauthenticatedHasNoEffectWithAHostChecker(): void
+    {
+        $container = $this->container(checker: 'app.signable_checker', allow: true, debug: false);
+        (new SecurityPass())->process($container);
+
+        self::assertSame('app.signable_checker', (string) $container->getAlias(PdfSignableAccessCheckerInterface::class));
+    }
+
     public function testRoleCheckerNeedsSecurityBundle(): void
     {
         $this->expectException(InvalidConfigurationException::class);
@@ -56,12 +76,15 @@ final class SecurityPassTest extends TestCase
         self::assertSame('%nowo_pdf_signable.security.access_roles%', $container->getDefinition(ConfigurablePdfSignableAccessChecker::class)->getArgument(1));
     }
 
-    private function container(?string $checker = null, bool $allow = false): ContainerBuilder
+    private function container(?string $checker = null, bool $allow = false, ?bool $debug = true): ContainerBuilder
     {
         $container = new ContainerBuilder();
         $container->setParameter('nowo_pdf_signable.security.access_roles', ['ROLE_USER']);
         $container->setParameter('nowo_pdf_signable.security.access_checker', $checker);
         $container->setParameter('nowo_pdf_signable.security.allow_unauthenticated', $allow);
+        if ($debug !== null) {
+            $container->setParameter('kernel.debug', $debug);
+        }
 
         return $container;
     }

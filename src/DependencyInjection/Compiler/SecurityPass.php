@@ -16,8 +16,8 @@ use function is_string;
 
 /**
  * Wires {@see PdfSignableAccessCheckerInterface}: a host `security.access_checker`, the allow-all checker (only with
- * `security.allow_unauthenticated`) or the role checker, which needs SecurityBundle — without it the build fails
- * (fail closed) instead of leaving the endpoints open.
+ * `security.allow_unauthenticated`, refused unless `kernel.debug` is true) or the role checker, which needs
+ * SecurityBundle — without it the build fails (fail closed) instead of leaving the endpoints open.
  */
 final class SecurityPass implements CompilerPassInterface
 {
@@ -35,6 +35,9 @@ final class SecurityPass implements CompilerPassInterface
         }
 
         if ($container->getParameter('nowo_pdf_signable.security.allow_unauthenticated') === true) {
+            if (!$container->hasParameter('kernel.debug') || $container->getParameter('kernel.debug') !== true) {
+                throw new InvalidConfigurationException('nowo_pdf_signable.security.allow_unauthenticated: true is for local demos and is refused unless kernel.debug is true. For a public signing page set security.access_roles: [PUBLIC_ACCESS] (needs symfony/security-bundle) or security.access_checker.');
+            }
             $container->register(AllowAllPdfSignableAccessChecker::class, AllowAllPdfSignableAccessChecker::class);
             $container->setAlias(PdfSignableAccessCheckerInterface::class, AllowAllPdfSignableAccessChecker::class);
 
