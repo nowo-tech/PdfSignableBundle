@@ -15,6 +15,7 @@ Version **2.0.0** is a **breaking** release for configuration: the YAML structur
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 3.13.4](#to-3134)
 - [To 3.13.3](#to-3133)
 - [To 3.13.2](#to-3132)
 - [To 3.13.1](#to-3131)
@@ -94,27 +95,7 @@ Version **2.0.0** is a **breaking** release for configuration: the YAML structur
 
 ## Unreleased
 
-Nothing to do when `nowo_pdf_signable.security.allow_unauthenticated` is unset or a literal `false`, or a `%parameter%`
-that holds `false`.
-
-If it is an environment variable (`%env(bool:NAME)%`), directly or through a parameter, the build now stops with
-`"nowo_pdf_signable.security.allow_unauthenticated" must be a literal true or false`.
-
-- **With `security.access_checker` set:** your checker decided, and still does. The option had no effect: remove it.
-- **Without `access_checker`:** the option counted as `true` whatever the variable said, so the pages, the AcroForm
-  endpoints and the proxy were open to everybody. Remove it, or write the value you want in the environment that needs
-  it:
-
-```yaml
-when@dev:
-    nowo_pdf_signable:
-        security:
-            allow_unauthenticated: true # local demos only, with kernel.debug on
-```
-
-Everywhere else access follows `security.access_roles` (default `[ROLE_USER]`, which needs SecurityBundle) or your
-`security.access_checker`. If visitors without an account must keep using the pages, set
-`security.access_roles: [PUBLIC_ACCESS]`. Clear and warm up the cache of each environment before you deploy.
+Nothing to do when `nowo_pdf_signable.security.allow_unauthenticated` is unset or `false`.
 
 **A literal `allow_unauthenticated: true` with `kernel.debug` off** (`prod`, `staging`, or tests with `APP_DEBUG=0`): the
 build stops with `nowo_pdf_signable.security.allow_unauthenticated: true is for local demos and is refused unless
@@ -128,6 +109,36 @@ nowo_pdf_signable:
 
 Without SecurityBundle, set `security.access_checker` to your own `PdfSignableAccessCheckerInterface` service. Nothing
 changes when `access_checker` is already set, or when `kernel.debug` is on.
+
+## To 3.13.4
+
+From **3.13.3**:
+
+```bash
+composer update nowo-tech/pdf-signable-bundle
+```
+
+Nothing to do when `nowo_pdf_signable.security.allow_unauthenticated` is unset, a literal `true` or `false`, or a
+`%parameter%` that holds one.
+
+If it is an environment variable (`%env(bool:NAME)%`), directly or through a parameter, the build now stops with
+`"nowo_pdf_signable.security.allow_unauthenticated" must be a literal true or false`.
+
+- **With `security.access_checker` set:** your checker decided, and still does. The option had no effect: remove it.
+- **Without `access_checker`:** the option counted as `true` whatever the variable said, so the pages, the AcroForm
+  endpoints and the proxy were open to everybody. Remove it, or write the value you want in the environment that needs
+  it:
+
+```yaml
+when@dev:
+    nowo_pdf_signable:
+        security:
+            allow_unauthenticated: true # local demos only
+```
+
+Everywhere else access follows `security.access_roles` (default `[ROLE_USER]`, which needs SecurityBundle) or your
+`security.access_checker`. If visitors without an account must keep using the pages, set
+`security.access_roles: [PUBLIC_ACCESS]`. Clear and warm up the cache of each environment before you deploy.
 
 ## To 3.13.3
 

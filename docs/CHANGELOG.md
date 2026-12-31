@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[3.13.4] - 2026-12-31](#3134---2026-12-31)
 - [[3.13.3] - 2026-12-15](#3133---2026-12-15)
 - [[3.13.2] - 2026-12-13](#3132---2026-12-13)
 - [[3.13.1] - 2026-11-26](#3131---2026-11-26)
@@ -82,12 +83,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   option). A public signing page uses `security.access_roles: [PUBLIC_ACCESS]` or `security.access_checker`. See
   [UPGRADING](UPGRADING.md#unreleased).
 
+## [3.13.4] - 2026-12-31
+
 ### Fixed
 
 - **`security.allow_unauthenticated` takes a literal value.** It chooses the access checker while the container is
   built, so the value of an environment variable (`%env(bool:NAME)%`) was not taken into account. The build now stops
   with a message that names the option. A literal, or a `%parameter%` that holds a literal, works as before. See
-  [UPGRADING](UPGRADING.md#unreleased).
+  [UPGRADING](UPGRADING.md#to-3134).
 
 ### Documentation
 
@@ -1161,7 +1164,8 @@ First stable release.
 
 ---
 
-[Unreleased]: https://github.com/nowo-tech/PdfSignableBundle/compare/v3.13.3...HEAD
+[Unreleased]: https://github.com/nowo-tech/PdfSignableBundle/compare/v3.13.4...HEAD
+[3.13.4]: https://github.com/nowo-tech/PdfSignableBundle/releases/tag/v3.13.4
 [3.13.3]: https://github.com/nowo-tech/PdfSignableBundle/releases/tag/v3.13.3
 [3.13.2]: https://github.com/nowo-tech/PdfSignableBundle/releases/tag/v3.13.2
 [3.13.1]: https://github.com/nowo-tech/PdfSignableBundle/releases/tag/v3.13.1
