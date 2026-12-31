@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[3.14.0] - 2026-12-31](#3140---2026-12-31)
 - [[3.13.4] - 2026-12-31](#3134---2026-12-31)
 - [[3.13.3] - 2026-12-15](#3133---2026-12-15)
 - [[3.13.2] - 2026-12-13](#3132---2026-12-13)
@@ -77,11 +78,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.14.0] - 2026-12-31
+
 ### Changed
 
 - **`security.allow_unauthenticated: true` is refused unless `kernel.debug` is true** (it was documented as a local demo
   option). A public signing page uses `security.access_roles: [PUBLIC_ACCESS]` or `security.access_checker`. See
-  [UPGRADING](UPGRADING.md#unreleased).
+  [UPGRADING](UPGRADING.md#to-3140).
 
 ## [3.13.4] - 2026-12-31
 
@@ -1164,7 +1167,8 @@ First stable release.
 
 ---
 
-[Unreleased]: https://github.com/nowo-tech/PdfSignableBundle/compare/v3.13.4...HEAD
+[Unreleased]: https://github.com/nowo-tech/PdfSignableBundle/compare/v3.14.0...HEAD
+[3.14.0]: https://github.com/nowo-tech/PdfSignableBundle/releases/tag/v3.14.0
 [3.13.4]: https://github.com/nowo-tech/PdfSignableBundle/releases/tag/v3.13.4
 [3.13.3]: https://github.com/nowo-tech/PdfSignableBundle/releases/tag/v3.13.3
 [3.13.2]: https://github.com/nowo-tech/PdfSignableBundle/releases/tag/v3.13.2
