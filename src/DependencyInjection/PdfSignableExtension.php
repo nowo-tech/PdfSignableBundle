@@ -7,6 +7,7 @@ namespace Nowo\PdfSignableBundle\DependencyInjection;
 use Nowo\PdfSignableBundle\AcroForm\Storage\AcroFormOverridesStorageInterface;
 use Nowo\PdfSignableBundle\Controller\AcroFormOverridesController;
 use Nowo\PdfSignableBundle\NowoPdfSignableBundle;
+use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
@@ -18,8 +19,10 @@ use function array_key_exists;
 use function array_values;
 use function dirname;
 use function is_array;
+use function is_bool;
 use function is_string;
 use function preg_replace;
+use function sprintf;
 
 /**
  * Loads bundle configuration and services, and prepends Twig and Framework translator paths.
@@ -41,6 +44,8 @@ final class PdfSignableExtension extends Extension implements PrependExtensionIn
     public function load(array $configs, ContainerBuilder $container): void
     {
         $config = $this->processConfiguration($this->getConfiguration($configs, $container), $configs);
+        // SecurityPass chooses the access checker from it; every other switch is a parameter read at run time.
+        self::assertLiteralBooleans(['security.allow_unauthenticated' => $config['security']['allow_unauthenticated']]);
 
         $security = $config['security'];
         $container->setParameter(Configuration::ALIAS . '.security.access_roles', array_values($security['access_roles']));
@@ -126,6 +131,24 @@ final class PdfSignableExtension extends Extension implements PrependExtensionIn
         if ($editorServiceId !== null && $editorServiceId !== '' && $container->hasDefinition(AcroFormOverridesController::class)) {
             $container->getDefinition(AcroFormOverridesController::class)
                 ->setArgument('$editor', new Reference($editorServiceId));
+        }
+    }
+
+    /**
+     * Refuses an environment placeholder in a switch that decides what is registered: while the container is built the
+     * placeholder is a non-empty string, never the value of the variable. Not a `validate()` rule of the tree: Symfony
+     * skips those for placeholders.
+     *
+     * @param array<string, mixed> $switches path below the root key => processed value
+     *
+     * @throws InvalidConfigurationException
+     */
+    private static function assertLiteralBooleans(array $switches): void
+    {
+        foreach ($switches as $path => $value) {
+            if (!is_bool($value)) {
+                throw new InvalidConfigurationException(sprintf('"%s.%s" must be a literal true or false (or a %%parameter%% that holds one): it is read while the container is built, so an environment variable such as "%%env(bool:NAME)%%" cannot change it. To set it per environment, use when@<env> or config/packages/<env>/.', Configuration::ALIAS, $path));
+            }
         }
     }
 

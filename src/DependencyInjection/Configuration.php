@@ -95,7 +95,7 @@ final class Configuration implements ConfigurationInterface
                             ->defaultNull()
                         ->end()
                         ->booleanNode('allow_unauthenticated')
-                            ->info('Let everybody use the endpoints (local demos only; never in production).')
+                            ->info('Let everybody use the endpoints (local demos only; never in production). Literal true or false, no environment variable.')
                             ->defaultFalse()
                         ->end()
                     ->end()
